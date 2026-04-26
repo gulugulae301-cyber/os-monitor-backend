@@ -1,10 +1,14 @@
+import os
 from flask import Flask, jsonify, render_template, request
 from backend.database import get_db_connection
 from backend.scheduler import optimize_system
 from scripts.predict_load import predict_load
 
-app = Flask(__name__, template_folder="../frontend/templates",
-            static_folder="../frontend/static")
+base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+app = Flask(__name__, template_folder=os.path.join(base_dir, "frontend", "templates"),
+            static_folder=os.path.join(base_dir, "frontend", "static"))
+
 
 
 @app.route("/")
